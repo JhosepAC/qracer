@@ -19,7 +19,15 @@ export default defineConfig({
       name: "firefox",
       testMatch:
         /(?:entries|pairing|privacy|session-security|decoder-worker|render-lifecycle)\.spec\.ts$/,
-      use: { browserName: "firefox", viewport: { width: 1280, height: 800 } },
+      use: {
+        browserName: "firefox",
+        viewport: { width: 1280, height: 800 },
+        // Linux CI has no GPU: exercise real WebGL through Mesa under Xvfb.
+        launchOptions: {
+          headless: !(process.env.CI && process.platform === "linux"),
+          firefoxUserPrefs: { "webgl.force-enabled": true, "webgl.forbid-software": false },
+        },
+      },
     },
     {
       name: "webkit",
