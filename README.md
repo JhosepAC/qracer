@@ -20,6 +20,13 @@ El informe distingue este modo del predeterminado sin ventana; conserva las cifr
 de cada entorno y no compares sus intervalos de imagen como condiciones idénticas.
 No cambia el reloj ni el límite de aceptación. Cierra otras carreras antes de medir.
 
+Para congelar el candidato desde `main` limpio después de checks y empaquetado,
+ejecuta `node scripts/freeze-candidate.mjs`. Verifica que cada recurso y el relay
+del archivo local coinciden con el build; registra commit, árbol, contratos y
+SHA-256 en `artifacts/candidate/0.1.0-rc.1.json` sin sobrescribir otro candidato.
+Este manifiesto identifica el contenido y mantiene la aceptación pendiente;
+no certifica dispositivos ni aprueba una publicación de producción.
+
 **Ajustar resolución para mantener fluidez** está activado por defecto. Respeta
 el perfil elegido y sus límites; baja tras cinco segundos de sobrecarga y
 recupera resolución tras veinte segundos con margen. Puedes desactivarlo en el menú.
