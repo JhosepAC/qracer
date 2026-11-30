@@ -4,6 +4,23 @@ QRacer no tiene cuentas ni un ranking público certificado. La PC es autoridad d
 la simulación. El aviso para jugadores está en `/privacy/`, también en el paquete
 local y en la caché preparada para jugar sin conexión.
 
+## Beta remota controlada
+
+La beta F13 dispone de un entorno separado `beta` en Wrangler. Su configuración
+versionada mantiene `SESSION_DISABLED=true`, sin logs y con un único origen
+estático permitido. El operador debe provisionar `SESSION_KEY` como secreto antes
+de habilitar una prueba; nunca se incorpora al frontend, a `VITE_*` ni al historial.
+El proyecto público de diagnóstico F02 y producción no se modifican para probarla.
+
+El ensayo `node scripts/remote-session.mjs --key <archivo-local-ignorado>` comprueba
+rechazo sin clave y con origen ajeno, crea una sola sala y transmite durante60 s.
+Reserva un bloque15 min completo (12.000 unidades/125GB-s), sin reembolso y con
+cuotas compartidas de cuenta. Es una prueba Node/WSS, no una certificación móvil
+ni un informe de consumo facturado. Se ejecuta únicamente sobre el entorno beta
+fijado en el script. El operador restaura `SESSION_DISABLED=true` al terminar,
+también si falla el ensayo, y verifica503 sin crear una sala adicional. No agotar
+la cuota real para probar errores: usar Workerd y los escenarios locales.
+
 ## Comunicar un problema
 
 Contacta al mantenedor desde el repositorio. Para vulnerabilidades, usa un canal

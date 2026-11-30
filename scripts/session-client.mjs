@@ -68,6 +68,7 @@ export async function pairedPeers(base, origin, receiveHost, receivePhone, heade
     method: "POST",
     headers: { ...headers, Origin: origin },
     redirect: "error",
+    signal: AbortSignal.timeout(10000),
   });
   if (response.status !== 201) throw Error(`Session admission failed: ${response.status}`);
   const creation = await response.json();

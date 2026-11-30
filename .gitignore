@@ -10,6 +10,7 @@ node_modules/
 
 # Compiled assets, local distributions and caches
 dist/
+dist-beta/
 build/
 artifacts/
 .cache/
