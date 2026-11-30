@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { prepareGraphics } from "./offline-server.ts";
 import { hasLanOrigin, pairingOrigin as origin } from "./origin.ts";
 
 test.use({ baseURL: origin });
@@ -7,6 +8,7 @@ test("pairs by pasted link, consumes the QR, reconnects and approves replacement
   page,
   browser,
 }, info) => {
+  await prepareGraphics(page);
   const handset = await browser.newContext({
     viewport: { width: 390, height: 844 },
     isMobile: true,
@@ -27,7 +29,9 @@ test("pairs by pasted link, consumes the QR, reconnects and approves replacement
     const panel = page.getByRole("dialog", { name: "Conecta tu móvil" });
     await panel.getByRole("button", { name: "Generar invitación" }).click();
     if (hasLanOrigin) {
-      await expect(panel.getByRole("img", { name: "Código QR de invitación" })).toBeVisible();
+      await expect(panel.getByRole("img", { name: "Código QR de invitación" })).toBeVisible({
+        timeout: 10000,
+      });
       await expect(panel.locator("#host-qr svg")).toBeVisible();
     } else await expect(panel.locator("#pair-note")).toContainText("solo abre en la PC");
     const url = await panel.getByLabel("Enlace de uso único").inputValue();

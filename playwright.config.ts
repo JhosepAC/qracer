@@ -10,7 +10,8 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
-  workers: 2,
+  // Software GL compilation must not starve native-clock session watchdogs in CI.
+  workers: process.env.CI ? 1 : 2,
   reporter: [
     ["list"],
     ["html", { open: "never" }],

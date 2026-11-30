@@ -20,14 +20,6 @@ El informe distingue este modo del predeterminado sin ventana; conserva las cifr
 de cada entorno y no compares sus intervalos de imagen como condiciones idénticas.
 No cambia el reloj ni el límite de aceptación. Cierra otras carreras antes de medir.
 
-Para congelar el candidato desde `main` limpio después de checks y empaquetado,
-ejecuta `node scripts/freeze-candidate.mjs`. Verifica que cada recurso y el relay
-del archivo local coinciden con el build; registra commit, árbol, contratos y
-SHA-256 en `artifacts/candidate/0.1.0-rc.1/manifest.json`. La carpeta se crea una
-sola vez y conserva su propia copia verificada del archivo local.
-Este manifiesto identifica el contenido y mantiene la aceptación pendiente;
-no certifica dispositivos ni aprueba una publicación de producción.
-
 Para contrastar un navegador de escritorio instalado, selecciona explícitamente
 `QRACER_NATIVE_BROWSERS=msedge` (o `chrome`, separados por coma para ambos) y ejecuta
 `pnpm test:e2e --project desktop-msedge`. La selección no instala navegadores ni
