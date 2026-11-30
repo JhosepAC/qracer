@@ -19,6 +19,7 @@ if (import.meta.main) {
   const chunks = JSON.parse(await readFile(resolve(dist, ".vite/manifest.json"), "utf8"));
   const selected = new Set([
     "/play/",
+    "/favicon.svg",
     "/decoder-worker.js",
     "/privacy/",
     "/privacy/privacy.css",
