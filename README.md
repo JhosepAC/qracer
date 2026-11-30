@@ -238,7 +238,7 @@ pnpm test:e2e
 pnpm package:local
 ```
 
-`check` ejecuta lint, formato, tipos, pruebas, build, presupuestos, licencias y detección de credenciales en distribuciones. El presupuesto sigue el grafo de imports estáticos/dinámicos y rechaza Three.js o módulos de PC dentro del mando. Las pruebas E2E usan Chromium; no certifican sensores o Safari/iPhone físicos.
+`check` ejecuta lint, formato, tipos, pruebas, build, presupuestos, licencias y detección de credenciales en distribuciones. El presupuesto sigue el grafo de imports estáticos/dinámicos y rechaza Three.js o módulos de PC dentro del mando. La suite completa usa Chromium; Firefox/WebKit cubren navegación, vinculación, privacidad/offline y ciclo del decodificador. Instala sus binarios con `pnpm exec playwright install chromium firefox webkit`. Los resultados JSON quedan en `artifacts/browser-matrix/`; no certifican sensores o Safari/iPhone físicos.
 
 `pnpm check:pr <rama-base>` limita el PR a 12 archivos y 800 líneas de código/configuración. El lockfile generado sigue contando como archivo, pero se identifica separado del presupuesto de código. La instalación configura un hook local de Conventional Commits sin sustituir hooks personalizados existentes.
 
