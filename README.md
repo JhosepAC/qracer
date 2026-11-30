@@ -27,6 +27,12 @@ SHA-256 en `artifacts/candidate/0.1.0-rc.1.json` sin sobrescribir otro candidato
 Este manifiesto identifica el contenido y mantiene la aceptación pendiente;
 no certifica dispositivos ni aprueba una publicación de producción.
 
+Para contrastar un navegador de escritorio instalado, selecciona explícitamente
+`QRACER_NATIVE_BROWSERS=msedge` (o `chrome`, separados por coma para ambos) y ejecuta
+`pnpm test:e2e --project desktop-msedge`. La selección no instala navegadores ni
+reutiliza tu perfil personal. El informe conserva su versión real; esta prueba
+automatizada de PC sigue siendo distinta de una prueba humana con Android/iPhone.
+
 **Ajustar resolución para mantener fluidez** está activado por defecto. Respeta
 el perfil elegido y sus límites; baja tras cinco segundos de sobrecarga y
 recupera resolución tras veinte segundos con margen. Puedes desactivarlo en el menú.

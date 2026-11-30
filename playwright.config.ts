@@ -1,6 +1,10 @@
 import { defineConfig } from "@playwright/test";
 import { pairingOrigin } from "./tests/e2e/origin.ts";
 
+const nativeChannels = (process.env.QRACER_NATIVE_BROWSERS ?? "").split(",").filter(Boolean);
+if (nativeChannels.some((channel) => !["chrome", "msedge"].includes(channel)))
+  throw new Error("Native browser channels must be chrome or msedge");
+
 export default defineConfig({
   testDir: "./tests/e2e",
   fullyParallel: true,
@@ -14,6 +18,11 @@ export default defineConfig({
   ],
   use: { serviceWorkers: "block", baseURL: "http://127.0.0.1:4173", trace: "retain-on-failure" },
   projects: [
+    ...nativeChannels.map((channel) => ({
+      name: `desktop-${channel}`,
+      testMatch: /(?:beta|decoder-worker|entries|pairing|world)\.spec\.ts$/,
+      use: { browserName: "chromium" as const, channel, viewport: { width: 1280, height: 800 } },
+    })),
     { name: "chromium", use: { browserName: "chromium", viewport: { width: 1280, height: 800 } } },
     {
       name: "firefox",
