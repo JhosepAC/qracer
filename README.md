@@ -224,6 +224,12 @@ Emulación en `http://127.0.0.1:8787`. `/health` verifica el Worker y `/_local/r
 
 ## Comprobaciones
 
+La carga de beta se ejecuta con `pnpm test:load --seconds 300`: crea ocho salas
+Node/ws locales y clientes autenticados, transmite entradas a 30 Hz y estado a
+5 Hz, comprueba rechazo de una novena sala y guarda métricas acotadas en
+`artifacts/beta/local-load.json`. No llama a Cloudflare. CPU y heap incluyen
+relay y arnés en un proceso; no certifica ocho renderers, sensores o teléfonos.
+
 ```sh
 pnpm check
 pnpm check:worker

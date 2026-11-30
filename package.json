@@ -14,6 +14,7 @@
     "check:secrets": "node scripts/check-secrets.mjs",
     "check:worker": "node scripts/smoke-worker.mjs",
     "test:e2e": "playwright test",
+    "test:load": "node scripts/load-sessions.mjs",
     "benchmark:probe": "node scripts/benchmark-probe.mjs",
     "soak:probe": "node scripts/soak-probe.mjs",
     "prepare": "node scripts/install-hooks.mjs",
