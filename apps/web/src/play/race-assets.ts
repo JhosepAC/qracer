@@ -17,10 +17,24 @@ export function raceAssetLoader(renderer: WebGLRenderer) {
   const textures = new KTX2Loader(manager).setWorkerLimit(1).detectSupport(renderer);
   const initialize = textures.init.bind(textures);
   let ready: Promise<void> | undefined;
+  let disposed = false;
   // Three r187's Basis glue uses dynamic invokers. A named worker lets its CSP
   // be isolated from documents; initialization/transfers retain the pinned loader contract.
   textures.init = () => {
-    ready ??= initialize().then(() => {
+    ready ??= initialize().then(async () => {
+      const original = textures.workerSourceURL;
+      if (disposed) {
+        URL.revokeObjectURL(original);
+        throw new DOMException("Texture loading cancelled", "AbortError");
+      }
+      // Three creates an untyped Blob. importScripts requires a JavaScript MIME
+      // in Firefox/WebKit, even though Chromium accepts that Blob as a worker.
+      const source = await fetch(original).then((response) => response.blob());
+      if (disposed) throw new DOMException("Texture loading cancelled", "AbortError");
+      textures.workerSourceURL = URL.createObjectURL(
+        new Blob([source], { type: "text/javascript" }),
+      );
+      URL.revokeObjectURL(original);
       textures.workerPool.setWorkerCreator(() => {
         const binary = textures.transcoderBinary;
         if (!binary) throw new Error("Texture decoder did not initialize");
@@ -36,5 +50,11 @@ export function raceAssetLoader(renderer: WebGLRenderer) {
     return ready;
   };
   const models = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).setKTX2Loader(textures);
-  return { models, dispose: () => textures.dispose() };
+  return {
+    models,
+    dispose: () => {
+      disposed = true;
+      textures.dispose();
+    },
+  };
 }
