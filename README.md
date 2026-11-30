@@ -23,7 +23,8 @@ No cambia el reloj ni el límite de aceptación. Cierra otras carreras antes de 
 Para congelar el candidato desde `main` limpio después de checks y empaquetado,
 ejecuta `node scripts/freeze-candidate.mjs`. Verifica que cada recurso y el relay
 del archivo local coinciden con el build; registra commit, árbol, contratos y
-SHA-256 en `artifacts/candidate/0.1.0-rc.1.json` sin sobrescribir otro candidato.
+SHA-256 en `artifacts/candidate/0.1.0-rc.1/manifest.json`. La carpeta se crea una
+sola vez y conserva su propia copia verificada del archivo local.
 Este manifiesto identifica el contenido y mantiene la aceptación pendiente;
 no certifica dispositivos ni aprueba una publicación de producción.
 

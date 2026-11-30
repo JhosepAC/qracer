@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { constants } from "node:fs";
+import { copyFile, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { resolve, relative, sep } from "node:path";
 import { RULES_VERSION } from "../packages/game-core/src/driving.ts";
 import { GENERATOR_VERSION } from "../packages/game-core/src/traffic.ts";
@@ -85,7 +86,13 @@ const manifest = {
   createdAt: new Date().toISOString(),
 };
 await mkdir("artifacts/candidate", { recursive: true });
-await writeFile("artifacts/candidate/0.1.0-rc.1.json", `${JSON.stringify(manifest, null, 2)}\n`, {
+const candidate = resolve("artifacts/candidate/0.1.0-rc.1");
+await mkdir(candidate);
+const frozenArchive = resolve(candidate, manifest.localArchive.path);
+await copyFile(archive, frozenArchive, constants.COPYFILE_EXCL);
+if (hash(await readFile(frozenArchive)) !== manifest.localArchive.sha256)
+  throw Error("Archive changed while freezing candidate");
+await writeFile(resolve(candidate, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`, {
   flag: "wx",
 });
 console.log(
