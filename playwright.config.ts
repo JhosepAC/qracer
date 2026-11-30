@@ -18,7 +18,7 @@ export default defineConfig({
     {
       name: "firefox",
       testMatch:
-        /(?:entries|pairing|privacy|session-security|decoder-worker|render-lifecycle)\.spec\.ts$/,
+        /(?:beta|entries|pairing|privacy|session-security|decoder-worker|render-lifecycle)\.spec\.ts$/,
       use: {
         browserName: "firefox",
         viewport: { width: 1280, height: 800 },
@@ -32,7 +32,7 @@ export default defineConfig({
     {
       name: "webkit",
       testMatch:
-        /(?:entries|pairing|privacy|session-security|decoder-worker|render-lifecycle)\.spec\.ts$/,
+        /(?:beta|entries|pairing|privacy|session-security|decoder-worker|render-lifecycle)\.spec\.ts$/,
       use: { browserName: "webkit", viewport: { width: 1280, height: 800 } },
     },
   ],
