@@ -49,7 +49,7 @@ const foreignOriginStatus = await denied({
   Authorization: `Bearer ${key}`,
 });
 if (noKeyStatus !== 403 || foreignOriginStatus !== 403)
-  throw Error("Remote admission guard failed; no room created by harness");
+  throw Error("Remote admission guard failed; stop and inspect reservation usage");
 let sent = 0,
   received = 0,
   statesSent = 0,
