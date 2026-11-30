@@ -15,6 +15,11 @@ GPU que proporcione el navegador. Para medir el coste del fantasma con una
 trayectoria sintética local: `node scripts/benchmark-race.mjs --ghost --profiles balanced --runs 1 --seconds 90`.
 Esta opción usa contrarreloj y admite hasta 110 segundos por ejecución.
 
+Añade `--headed` para medir en una ventana nativa con la frecuencia del monitor.
+El informe distingue este modo del predeterminado sin ventana; conserva las cifras
+de cada entorno y no compares sus intervalos de imagen como condiciones idénticas.
+No cambia el reloj ni el límite de aceptación. Cierra otras carreras antes de medir.
+
 **Ajustar resolución para mantener fluidez** está activado por defecto. Respeta
 el perfil elegido y sus límites; baja tras cinco segundos de sobrecarga y
 recupera resolución tras veinte segundos con margen. Puedes desactivarlo en el menú.
