@@ -158,7 +158,9 @@ export class RemoteInput {
   }
 
   timedOut(now: number) {
-    return this.age(now) >= PAUSE_MS;
+    // The host polls every 25 ms and RAF may fall between polls. Reserve one
+    // polling interval so the visible pause lands within the 250 ms deadline.
+    return this.age(now) >= PAUSE_MS - 25;
   }
 
   get(now: number) {

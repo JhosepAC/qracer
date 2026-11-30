@@ -37,8 +37,8 @@ it("never refreshes on replay and neutralizes before the watchdog pause", () => 
   remote.accept({ ...frame, seq: 2, epoch: 2 }, 200, 220);
   expect(remote.get(249)).toMatchObject({ throttle: 0.35, steer: 0.7 });
   expect(remote.get(250)).toBe(neutral);
-  expect(remote.timedOut(349)).toBe(false);
-  expect(remote.timedOut(350)).toBe(true);
+  expect(remote.timedOut(324)).toBe(false);
+  expect(remote.timedOut(325)).toBe(true);
   remote.configure(4);
   expect(remote.ready(350)).toBe(false);
 });
