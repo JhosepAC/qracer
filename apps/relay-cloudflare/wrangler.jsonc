@@ -20,6 +20,24 @@
     { "tag": "v3", "new_sqlite_classes": ["SessionRoom", "SessionBudget"] }
   ],
   "env": {
+    "beta": {
+      "name": "qracer-f13-beta",
+      "workers_dev": true,
+      "preview_urls": false,
+      "observability": { "enabled": false },
+      "vars": {
+        "LOCAL_DIAGNOSTICS": "false",
+        "SESSION_DISABLED": "true",
+        "SESSION_ORIGINS": "https://qracer-f13-beta.pages.dev"
+      },
+      "durable_objects": {
+        "bindings": [
+          { "name": "ROOMS", "class_name": "Room" },
+          { "name": "SESSIONS", "class_name": "SessionRoom" },
+          { "name": "SESSION_BUDGET", "class_name": "SessionBudget" }
+        ]
+      }
+    },
     "production": {
       "observability": { "enabled": false },
       "vars": { "LOCAL_DIAGNOSTICS": "false" },
