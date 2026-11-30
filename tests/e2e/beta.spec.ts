@@ -107,6 +107,24 @@ for (const fault of ["stall", "ROOM_EXPIRED", "QUOTA_EXHAUSTED"] as const) {
       const phone = await handset.newPage();
       await prepare(page);
       await prepare(phone);
+      await page.addInitScript(() => {
+        const measured = { lastInput: 0, pauseAfterInputMs: 0 };
+        Object.assign(window, { qracerBetaTiming: measured });
+        window.WebSocket = new Proxy(window.WebSocket, {
+          construct(target, args) {
+            const socket = new target(args[0]);
+            socket.addEventListener("message", (event) => {
+              if (typeof event.data === "string" && JSON.parse(event.data).type === "INPUT")
+                measured.lastInput = performance.now();
+            });
+            return socket;
+          },
+        });
+        new MutationObserver(() => {
+          if (document.querySelector<HTMLElement>("#app")?.dataset.mode === "paused")
+            measured.pauseAfterInputMs = performance.now() - measured.lastInput;
+        }).observe(document, { attributes: true, subtree: true, attributeFilter: ["data-mode"] });
+      });
       await phone.routeWebSocket("**/session/ws/**", (client) => {
         const server = client.connectToServer();
         client.onMessage((raw) => {
@@ -148,6 +166,11 @@ for (const fault of ["stall", "ROOM_EXPIRED", "QUOTA_EXHAUSTED"] as const) {
       else terminate();
       await expect(page.getByRole("heading", { name: "Carrera en pausa" })).toBeVisible();
       const observedPauseMs = performance.now() - start;
+      const nativeTiming = await page.evaluate(
+        () =>
+          (window as unknown as { qracerBetaTiming: { pauseAfterInputMs: number } })
+            .qracerBetaTiming,
+      );
       // This includes Playwright polling; it is not a physical input-to-pixel measurement.
       restore();
       await page.waitForTimeout(350);
@@ -161,6 +184,7 @@ for (const fault of ["stall", "ROOM_EXPIRED", "QUOTA_EXHAUSTED"] as const) {
             engine: info.project.name,
             fault,
             observedPauseMs,
+            ...nativeTiming,
             scope:
               "Native clocks; real simulation/WSS; stub renderer; stall preserves ordered delivery; no physical latency claim",
           },
@@ -169,6 +193,7 @@ for (const fault of ["stall", "ROOM_EXPIRED", "QUOTA_EXHAUSTED"] as const) {
         ),
       );
       await info.attach("fault-measurements", { path: report, contentType: "application/json" });
+      if (fault === "stall") expect(nativeTiming.pauseAfterInputMs).toBeLessThanOrEqual(250);
       await page.getByRole("button", { name: "Elegir otro recorrido" }).click();
       await page.locator("#host-pair").click();
       if (await page.locator("#pair-end").isVisible()) await page.locator("#pair-end").click();
