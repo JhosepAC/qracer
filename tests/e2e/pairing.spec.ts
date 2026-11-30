@@ -1,10 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { hasLanOrigin, pairingOrigin as origin } from "./origin.ts";
 
-const origin = "http://qracer.test:4173";
-test.use({
-  baseURL: origin,
-  launchOptions: { args: ["--host-resolver-rules=MAP qracer.test 127.0.0.1", "--no-proxy-server"] },
-});
+test.use({ baseURL: origin });
 
 test("pairs by pasted link, consumes the QR, reconnects and approves replacement", async ({
   page,
@@ -29,8 +26,10 @@ test("pairs by pasted link, consumes the QR, reconnects and approves replacement
     await page.getByRole("button", { name: "Conectar móvil" }).click();
     const panel = page.getByRole("dialog", { name: "Conecta tu móvil" });
     await panel.getByRole("button", { name: "Generar invitación" }).click();
-    await expect(panel.getByRole("img", { name: "Código QR de invitación" })).toBeVisible();
-    await expect(panel.locator("#host-qr svg")).toBeVisible();
+    if (hasLanOrigin) {
+      await expect(panel.getByRole("img", { name: "Código QR de invitación" })).toBeVisible();
+      await expect(panel.locator("#host-qr svg")).toBeVisible();
+    } else await expect(panel.locator("#pair-note")).toContainText("solo abre en la PC");
     const url = await panel.getByLabel("Enlace de uso único").inputValue();
 
     const phone = await handset.newPage();
