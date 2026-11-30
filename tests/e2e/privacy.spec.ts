@@ -34,4 +34,13 @@ test("keeps the notice readable from a prepared offline game", async ({ page, co
   await expect(page.locator("#es-title")).toBeVisible();
   await page.getByRole("link", { name: "English", exact: true }).click();
   await expect(page.locator("#en-title")).toBeInViewport();
+  const icon = await page.evaluate(async () => {
+    const response = await fetch("/favicon.svg");
+    return {
+      status: response.status,
+      mime: response.headers.get("content-type"),
+      svg: (await response.text()).includes("<svg"),
+    };
+  });
+  expect(icon).toEqual({ status: 200, mime: "image/svg+xml", svg: true });
 });

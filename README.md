@@ -15,6 +15,17 @@ GPU que proporcione el navegador. Para medir el coste del fantasma con una
 trayectoria sintética local: `node scripts/benchmark-race.mjs --ghost --profiles balanced --runs 1 --seconds 90`.
 Esta opción usa contrarreloj y admite hasta 110 segundos por ejecución.
 
+Añade `--headed` para medir en una ventana nativa con la frecuencia del monitor.
+El informe distingue este modo del predeterminado sin ventana; conserva las cifras
+de cada entorno y no compares sus intervalos de imagen como condiciones idénticas.
+No cambia el reloj ni el límite de aceptación. Cierra otras carreras antes de medir.
+
+Para contrastar un navegador de escritorio instalado, selecciona explícitamente
+`QRACER_NATIVE_BROWSERS=msedge` (o `chrome`, separados por coma para ambos) y ejecuta
+`pnpm test:e2e --project desktop-msedge`. La selección no instala navegadores ni
+reutiliza tu perfil personal. El informe conserva su versión real; esta prueba
+automatizada de PC sigue siendo distinta de una prueba humana con Android/iPhone.
+
 **Ajustar resolución para mantener fluidez** está activado por defecto. Respeta
 el perfil elegido y sus límites; baja tras cinco segundos de sobrecarga y
 recupera resolución tras veinte segundos con margen. Puedes desactivarlo en el menú.

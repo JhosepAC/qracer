@@ -34,6 +34,7 @@ export async function offlineServer() {
     const extension = path.split(".").at(-1) ?? "";
     const mime: Record<string, string> = {
       html: "text/html",
+      svg: "image/svg+xml",
       js: "text/javascript",
       css: "text/css",
       woff2: "font/woff2",

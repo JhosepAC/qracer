@@ -15,6 +15,7 @@ const { values } = parseArgs({
     restarts: { type: "string", default: "20" },
     stability: { type: "boolean", default: false },
     adaptive: { type: "boolean", default: false },
+    headed: { type: "boolean", default: false },
     ghost: { type: "boolean", default: false },
     locale: { type: "string", default: "es" },
     environment: { type: "string", default: "coast" },
@@ -68,6 +69,7 @@ const report = {
     adaptive: values.adaptive,
     stability: values.stability,
     clocks: "native RAF/performance.now; no time scaling; GC only while paused",
+    browserMode: values.headed ? "headed; native display refresh" : "headless",
     ghost: values.ghost ? "Synthetic offset comparison trajectory, native IndexedDB" : "disabled",
     cpu: cpus()[0]?.model,
     memoryGiB: totalmem() / 2 ** 30,
@@ -238,6 +240,7 @@ const save = () =>
 try {
   await new Promise((done) => relay.server.listen(0, "127.0.0.1", done));
   browser = await chromium.launch({
+    headless: !values.headed,
     args: process.platform === "win32" ? ["--use-angle=d3d11"] : [],
   });
   report.browser = browser.version();
